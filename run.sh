@@ -1,0 +1,1 @@
+sudo -E go run cmd/smartvpn/main.go
