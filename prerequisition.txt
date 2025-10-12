@@ -1,0 +1,15 @@
+xcode-select --install
+brew install openvpn
+
+# enable DNS only (still safe)
+export SMARTVPN_ENABLE_DNS=1
+sudo -E go run cmd/smartvpn/main.go
+
+# …or enable PF too (once we generate real route-to rules)
+export SMARTVPN_ENABLE_DNS=1
+export SMARTVPN_ENABLE_PF=1
+sudo -E go run cmd/smartvpn/main.go
+
+
+sudo ./setup.sh            # if not done before
+sudo -E go run cmd/smartvpn/main.go

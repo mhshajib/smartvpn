@@ -1,7 +1,7 @@
 vpns:
   - name: carrybee
     enabled: true
-    ovpn_path: /Users/sajib/Carrybee-dev_Sajib-Cbee_Carrybee-Dev.ovpn
+    ovpn_path: /Users/sajib/sajib.ovpn
     route_domains:
       - hive.carrybee.com
     openvpn_bin: /opt/homebrew/sbin/openvpn
@@ -12,8 +12,12 @@ vpns:
 
   - name: technonext
     enabled: false
-    ovpn_path: /Users/sajib/profile-4028498373565985684-sajib.ovpn
+    ovpn_path: /Users/sajib/TechnoNext.ovpn
     route_domains: [vcs.technonext.com]
     openvpn_bin: /opt/homebrew/sbin/openvpn
+    username: "sajib.sikder"
+    password: "S@j!bUWE#$21"
+    key_password: "@dm!n432!"
     auto_split: true
     auto_dns: true
+    extra_args: ["--verb", "3", "--auth-nocache"]

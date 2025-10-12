@@ -44,6 +44,14 @@ func NewVPNInstanceFromConfig(vc config.VPNConfig) *VPNInstance {
 	if bin == "" {
 		bin = defaultOpenvpnBin()
 	}
+
+	auth := &config.AuthConfig{}
+	if vc.Username != "" || vc.Password != "" || vc.KeyPassword != "" {
+		auth.Username = vc.Username
+		auth.Password = vc.Password
+		auth.PrivateKeyPassword = vc.KeyPassword
+	}
+
 	return &VPNInstance{
 		Name:      vc.Name,
 		OVPNPath:  vc.OVPNPath,
@@ -51,7 +59,7 @@ func NewVPNInstanceFromConfig(vc config.VPNConfig) *VPNInstance {
 		LogFile:   fmt.Sprintf("/tmp/%s.openvpn.log", vc.Name),
 		Bin:       bin,
 		ExtraArgs: vc.ExtraArgs,
-		Auth:      vc.Auth,
+		Auth:      auth,
 	}
 }
 

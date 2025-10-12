@@ -1,0 +1,11 @@
+# 1) Disable PF (if we enabled it earlier)
+sudo pfctl -d
+
+# 2) Remove any resolver files we created (only for your domains)
+sudo rm -f /etc/resolver/vcs.technonext.com /etc/resolver/hive.carrybee.com
+
+# 3) Kill any running openvpn processes started by the app
+sudo pkill -f openvpn || true
+
+# 4) Bounce network stack lightly (optional but helps on some macOS)
+sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder

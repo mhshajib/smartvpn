@@ -24,6 +24,10 @@ type VPNConfig struct {
 	OpenVPNBin string   `yaml:"openvpn_bin,omitempty"`
 	ExtraArgs  []string `yaml:"extra_args,omitempty"`
 
+	Username    string `yaml:"username,omitempty"`
+	Password    string `yaml:"password,omitempty"`
+	KeyPassword string `yaml:"key_password,omitempty"`
+
 	// Split-DNS: if set we prefer this; else we try to parse pushed DNS from log.
 	VPNDNS string `yaml:"vpn_dns,omitempty"`
 
